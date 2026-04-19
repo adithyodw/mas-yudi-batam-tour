@@ -16,6 +16,7 @@ type Translation = {
   heroPriceLabel: string;
   heroIncludesTitle: string;
   heroIncludes: string[];
+  heroServiceChips: string[];
   ctaPrimary: string;
   ctaSecondary: string;
   trustEyebrow: string;
@@ -27,6 +28,11 @@ type Translation = {
   valueTitle: string;
   valueDescription: string;
   valueFlow: string[];
+  itineraryEyebrow: string;
+  itineraryTitle: string;
+  itineraryDescription: string;
+  itineraryItems: string[];
+  itineraryFootnote: string;
   experienceEyebrow: string;
   experienceTitle: string;
   experienceDescription: string;
@@ -53,28 +59,29 @@ type Translation = {
 const translations: Record<Lang, Translation> = {
   id: {
     navBook: "Book via WhatsApp",
-    heroEyebrow: "Batam Day Trip Premium",
-    heroTitle: "Mas Yudi",
-    heroHighlight: "Batam Tour",
+    heroEyebrow: "Batam Day Trip - From Singapore",
+    heroTitle: "Batam Seharian",
+    heroHighlight: "",
     heroDescription:
       "Perjalanan Batam dari Singapore yang rapi, nyaman, dan tanpa repot. Semua sudah diatur, Anda tinggal berangkat, menikmati hari, lalu pulang dengan tenang.",
-    heroPriceLabel: "Batam Day Trip - 100 SGD all-in",
+    heroPriceLabel: "$100 SGD / all-in",
     heroIncludesTitle: "Sudah termasuk",
     heroIncludes: [
-      "Tiket ferry pulang-pergi Singapore ↔ Batam",
-      "Mobil pribadi + sopir",
-      "Itinerary fleksibel sesuai kebutuhan",
-      "Panduan lokal yang terpercaya",
+      "Tiket Ferry PP (Singapore ↔ Batam)",
+      "Mobil + Sopir Pribadi",
+      "Jadwal Fleksibel",
+      "Panduan Lokal Terpercaya",
     ],
+    heroServiceChips: ["Ferry PP", "Mobil Pribadi", "Jadwal Fleksibel", "Panduan Lokal"],
     ctaPrimary: "Book Now via WhatsApp",
     ctaSecondary: "Chat now for best price",
-    trustEyebrow: "Trusted Local Expert",
+    trustEyebrow: "Ahli Lokal Terpercaya",
     trustTitle: "Mas Yudi, 20+ tahun pengalaman Batam-Singapore",
     trustBody:
       "Mas Yudi membantu tamu menikmati Batam dengan cara yang lebih tenang: jadwal jelas, transportasi nyaman, rekomendasi tepat, dan koordinasi yang cepat langsung via WhatsApp.",
     trustPoints: [
-      "Trusted local expert",
-      "Smooth, hassle-free trips",
+      "Ahli lokal yang terpercaya",
+      "Trip lancar tanpa repot",
       "Cocok untuk solo trip, pasangan, keluarga, dan grup kecil",
     ],
     trustStats: [
@@ -82,27 +89,45 @@ const translations: Record<Lang, Translation> = {
       { value: "100 SGD", label: "harga all-in" },
       { value: "Fast", label: "WhatsApp response" },
     ],
-    valueEyebrow: "What You Get",
+    valueEyebrow: "Yang Anda Dapatkan",
     valueTitle: "Tanpa repot, tanpa ribet, semuanya sudah diatur.",
     valueDescription:
       "Tidak perlu bikin itinerary sendiri, cari transportasi, atau bingung harus ke mana. Tinggal booking, datang, menikmati Batam, lalu kembali ke Singapore.",
     valueFlow: ["Book", "Go", "Enjoy", "Return"],
+    itineraryEyebrow: "Sample Itinerary",
+    itineraryTitle: "Contoh itinerary trip seharian yang sudah include di paket $100 SGD.",
+    itineraryDescription:
+      "Ini contoh alur perjalanan yang paling sering dipilih tamu dari Singapore. Rutenya tetap fleksibel dan bisa disesuaikan dengan kebutuhan Anda.",
+    itineraryItems: [
+      "Include ferry PP",
+      "Jemput di Pelabuhan Batam Center",
+      "Breakfast: RM Jawa Pacitan",
+      "Trip 1: Masjid Agung + Welcome to Batam (foto-foto)",
+      "Trip 2: Jembatan Barelang 1 / 2 / 3 (foto-foto)",
+      "Lunch: RM Padang / Bakso / Rujak",
+      "Trip 3: Nagoya Hill Mall (belanja / oleh-oleh)",
+      "Trip 4: Harbourbay (foto-foto)*",
+      "Trip 5: Toko oleh-oleh Batam*",
+      "Antar ke pelabuhan untuk kembali ke Singapore",
+    ],
+    itineraryFootnote:
+      "*Kalau waktu masih cukup. Bisa juga custom ke tempat yang Anda mau seperti massage, pijat, spa, manicure, atau pedicure.",
     experienceEyebrow: "Experience Batam",
     experienceTitle: "Pilihan pengalaman yang paling sering dicari tamu.",
     experienceDescription:
       "Dipilih untuk perjalanan singkat yang tetap terasa menyenangkan, santai, dan worth it.",
-    socialEyebrow: "Real Customer Experiences",
+    socialEyebrow: "Pengalaman Tamu Tenanan",
     socialTitle: "Pengalaman tamu yang nyata, bukan janji kosong.",
     socialDescription:
       "Lihat momen perjalanan langsung dari TikTok untuk gambaran suasana trip yang sebenarnya.",
     socialLinkLabel: "Lihat profil TikTok",
-    stayEyebrow: "Optional Upgrade",
-    stayTitle: "Stay Options in Batam",
+    stayEyebrow: "Upgrade Opsional",
+    stayTitle: "Pilihan Menginap di Batam",
     stayDescription:
-      "Prefer to stay overnight? We can arrange comfortable private stays for you.",
-    stayHighlight: "Book directly via WhatsApp for better price & special deals",
-    stayBestPrice: "WhatsApp for Best Price",
-    stayViewDetails: "View Details",
+      "Kalau ingin menginap semalam, kami bisa bantu atur private stay yang nyaman untuk Anda.",
+    stayHighlight: "Book langsung via WhatsApp untuk harga lebih baik dan penawaran khusus",
+    stayBestPrice: "WhatsApp untuk Harga Terbaik",
+    stayViewDetails: "Lihat Detail",
     faqEyebrow: "FAQ",
     faqTitle: "Pertanyaan yang paling sering ditanyakan sebelum booking.",
     faqs: [
@@ -136,19 +161,20 @@ const translations: Record<Lang, Translation> = {
   },
   en: {
     navBook: "Book via WhatsApp",
-    heroEyebrow: "Premium Batam Day Trip",
-    heroTitle: "Mas Yudi",
-    heroHighlight: "Batam Tour",
+    heroEyebrow: "Batam Day Trip - From Singapore",
+    heroTitle: "Batam Seharian",
+    heroHighlight: "",
     heroDescription:
       "A polished, stress-free Batam trip from Singapore. Everything is arranged for you, so you can simply leave, enjoy the day, and return with ease.",
-    heroPriceLabel: "Batam Day Trip - 100 SGD all-in",
+    heroPriceLabel: "$100 SGD / all-in",
     heroIncludesTitle: "Included in the trip",
     heroIncludes: [
-      "Return ferry ticket Singapore ↔ Batam",
+      "Return ferry ticket (Singapore ↔ Batam)",
       "Private car + driver",
-      "Flexible itinerary tailored to you",
-      "Trusted local guidance",
+      "Flexible schedule",
+      "Trusted local guide",
     ],
+    heroServiceChips: ["Return Ferry", "Private Car", "Flexible Plan", "Local Guide"],
     ctaPrimary: "Book Now via WhatsApp",
     ctaSecondary: "Chat now for best price",
     trustEyebrow: "Trusted Local Expert",
@@ -170,6 +196,24 @@ const translations: Record<Lang, Translation> = {
     valueDescription:
       "No need to plan your own route, find transport, or figure out where to go. Just book, go, enjoy Batam, and come back to Singapore comfortably.",
     valueFlow: ["Book", "Go", "Enjoy", "Return"],
+    itineraryEyebrow: "Sample Itinerary",
+    itineraryTitle: "A sample full-day trip already covered by the 100 SGD package.",
+    itineraryDescription:
+      "This is a common route guests from Singapore choose. The trip is still flexible and can be adjusted to your preferences.",
+    itineraryItems: [
+      "Return ferry included",
+      "Pick-up at Batam Center Ferry Terminal",
+      "Breakfast: RM Jawa Pacitan",
+      "Trip 1: Grand Mosque + Welcome to Batam sign (photo stop)",
+      "Trip 2: Barelang Bridges 1 / 2 / 3 (photo stop)",
+      "Lunch: Padang food / bakso / rujak",
+      "Trip 3: Nagoya Hill Mall (shopping / souvenirs)",
+      "Trip 4: Harbourbay (photo stop)*",
+      "Trip 5: Batam souvenir shop*",
+      "Drop-off at the ferry terminal back to Singapore",
+    ],
+    itineraryFootnote:
+      "*If time is still available. The itinerary can also be customized for massage, spa, manicure, pedicure, or other places you want to visit.",
     experienceEyebrow: "Experience Batam",
     experienceTitle: "The experiences guests ask for most.",
     experienceDescription:
@@ -219,19 +263,20 @@ const translations: Record<Lang, Translation> = {
   },
   jv: {
     navBook: "Book liwat WhatsApp",
-    heroEyebrow: "Batam Day Trip Premium",
-    heroTitle: "Mas Yudi",
-    heroHighlight: "Batam Tour",
+    heroEyebrow: "Batam Day Trip - From Singapore",
+    heroTitle: "Batam Seharian",
+    heroHighlight: "",
     heroDescription:
       "Trip menyang Batam saka Singapore sing luwih penak lan ora gawe mumet. Kabeh wis diatur, sampeyan mung perlu mangkat, nikmati dinane, banjur mulih kanthi tentrem.",
-    heroPriceLabel: "Batam Day Trip - 100 SGD all-in",
+    heroPriceLabel: "$100 SGD / all-in",
     heroIncludesTitle: "Wis kalebu",
     heroIncludes: [
-      "Tiket ferry bali-pergi Singapore ↔ Batam",
-      "Mobil pribadi karo sopir",
-      "Itinerary fleksibel manut karepmu",
-      "Pandhuan lokal sing wis dipercaya",
+      "Tiket Ferry PP (Singapore ↔ Batam)",
+      "Mobil + Sopir Pribadi",
+      "Jadwal Sak Senengmu",
+      "Panduan Lokal Sing Dipercaya",
     ],
+    heroServiceChips: ["Ferry PP", "Mobil Pribadi", "Jadwal Fleksibel", "Panduan Lokal"],
     ctaPrimary: "Book Saiki via WhatsApp",
     ctaSecondary: "Chat saiki kanggo rega paling apik",
     trustEyebrow: "Ahli Lokal Sing Dipercaya",
@@ -253,22 +298,40 @@ const translations: Record<Lang, Translation> = {
     valueDescription:
       "Sampeyan ora perlu mikir rute, golek transportasi, utawa bingung arep menyang ngendi. Tinggal booking, mangkat, nikmati Batam, banjur bali menyang Singapore kanthi penak.",
     valueFlow: ["Book", "Go", "Enjoy", "Return"],
+    itineraryEyebrow: "Conto Itinerary",
+    itineraryTitle: "Conto trip sedina sing wis kalebu neng paket $100 SGD.",
+    itineraryDescription:
+      "Iki salah siji alur perjalanan sing paling kerep dipilih tamu saka Singapore. Nanging jadwale tetep fleksibel lan isa disesuaike karo sing dikarepke.",
+    itineraryItems: [
+      "Ferry PP wis kalebu",
+      "Dijemput neng Pelabuhan Batam Center",
+      "Sarapan: RM Jawa Pacitan",
+      "Trip 1: Masjid Agung + Welcome to Batam (foto-foto)",
+      "Trip 2: Jembatan Barelang 1 / 2 / 3 (foto-foto)",
+      "Mangan awan: RM Padang / Bakso / Rujak",
+      "Trip 3: Nagoya Hill Mall (belanja / oleh-oleh)",
+      "Trip 4: Harbourbay (foto-foto)*",
+      "Trip 5: Toko oleh-oleh Batam*",
+      "Diantar bali menyang pelabuhan kanggo mulih menyang Singapore",
+    ],
+    itineraryFootnote:
+      "*Yen waktune isih cukup. Uga isa custom menyang panggonan sing dikarepke kaya massage, pijat, spa, manicure, utawa pedicure.",
     experienceEyebrow: "Pengalaman ing Batam",
     experienceTitle: "Pilihan pengalaman sing paling kerep digoleki tamu.",
     experienceDescription:
       "Dipilih kanggo trip sing cekak nanging tetep kerasa santai, apik, lan pantes dinikmati.",
-    socialEyebrow: "Real Customer Experiences",
+    socialEyebrow: "Pengalaman Tamu Tenanan",
     socialTitle: "Pengalaman tamu tenanan, dudu janji manis wae.",
     socialDescription:
       "Deloken video TikTok sing dipilih supaya sampeyan bisa krasa gambaran trip-ne kaya apa tenan.",
     socialLinkLabel: "Delok profil TikTok",
     stayEyebrow: "Upgrade Opsional",
-    stayTitle: "Stay Options in Batam",
+    stayTitle: "Pilihan Nginep ing Batam",
     stayDescription:
       "Yen pengin nginep sewengi, awake dhewe isa bantu nyiapke private stay sing penak.",
-    stayHighlight: "Book langsung liwat WhatsApp supaya entuk rega luwih apik lan special deals",
+    stayHighlight: "Book langsung liwat WhatsApp supaya entuk rega luwih apik lan penawaran khusus",
     stayBestPrice: "WhatsApp kanggo rega paling apik",
-    stayViewDetails: "View Details",
+    stayViewDetails: "Delok Detail",
     faqEyebrow: "FAQ",
     faqTitle: "Pitakon sing paling kerep metu sadurunge booking.",
     faqs: [
@@ -448,8 +511,6 @@ const properties = [
       "https://a0.muscache.com/im/pictures/695f43bc-f6c5-4373-872f-de9110579d1e.jpg?im_w=1920",
     ],
     detailsLink: "https://airbnb.com/h/batamsmarthome",
-    bestPriceMessage:
-      "Halo Mas Yudi, saya tertarik dengan Villa Orchard Park. Bisa bantu info harga terbaik dan ketersediaannya?",
   },
   {
     name: "Villa Panbil",
@@ -463,8 +524,6 @@ const properties = [
       "https://a0.muscache.com/im/pictures/hosting/Hosting-1279764168921557707/original/12be504a-a2a6-42d2-a70e-99f0df0e62a3.jpeg?im_w=1920",
     ],
     detailsLink: "https://airbnb.com/h/villapanbil",
-    bestPriceMessage:
-      "Halo Mas Yudi, saya tertarik dengan Villa Panbil. Bisa bantu info harga terbaik dan ketersediaannya?",
   },
   {
     name: "CitraPlaza Condominium",
@@ -480,8 +539,6 @@ const properties = [
     detailsLink: "https://airbnb.com/h/citraplazanagoya",
     secondaryLink:
       "https://www.agoda.com/premium-japanese-1br-apartment/hotel/batam-island-id.html?hotel_id=39907120",
-    bestPriceMessage:
-      "Halo Mas Yudi, saya tertarik dengan CitraPlaza Condominium. Bisa bantu info harga terbaik dan ketersediaannya?",
   },
 ];
 
@@ -552,6 +609,7 @@ function Icon({ name }: { name: string }) {
     strokeWidth: 1.5,
     strokeLinecap: "round" as const,
     strokeLinejoin: "round" as const,
+    "aria-hidden": true,
   };
 
   switch (name) {
@@ -726,7 +784,7 @@ export default function Page() {
                 <p className="eyebrow">{copy.heroEyebrow}</p>
                 <h1 className="hero-title">
                   {copy.heroTitle}
-                  <span>{copy.heroHighlight}</span>
+                  {copy.heroHighlight ? <span>{copy.heroHighlight}</span> : null}
                 </h1>
                 <p className="hero-description">{copy.heroDescription}</p>
 
@@ -746,10 +804,8 @@ export default function Page() {
 
               <div className="hero-card">
                 <div className="hero-price-block">
-                  <p className="price-kicker">{copy.heroPriceLabel}</p>
                   <div className="price-line">
-                    <span className="currency">$100</span>
-                    <span className="currency-meta">SGD</span>
+                    <span className="currency-full">{copy.heroPriceLabel}</span>
                   </div>
                 </div>
 
@@ -766,19 +822,19 @@ export default function Page() {
                 <div className="hero-service-grid">
                   <div className="service-chip">
                     <Icon name="ferry" />
-                    <span>Ferry</span>
+                    <span>{copy.heroServiceChips[0]}</span>
                   </div>
                   <div className="service-chip">
                     <Icon name="car" />
-                    <span>Private Car</span>
+                    <span>{copy.heroServiceChips[1]}</span>
                   </div>
                   <div className="service-chip">
                     <Icon name="map" />
-                    <span>Flexible Route</span>
+                    <span>{copy.heroServiceChips[2]}</span>
                   </div>
                   <div className="service-chip">
                     <Icon name="guide" />
-                    <span>Local Guide</span>
+                    <span>{copy.heroServiceChips[3]}</span>
                   </div>
                 </div>
               </div>
@@ -832,6 +888,37 @@ export default function Page() {
                 </div>
                 <a
                   className="secondary-button"
+                  href={buildWhatsAppUrl(getWhatsAppMessage(lang, "inquiry"))}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <Icon name="whatsapp" />
+                  {copy.ctaSecondary}
+                </a>
+              </div>
+            </div>
+          </section>
+
+          <section className="section-light" id="itinerary">
+            <div className="container itinerary-layout">
+              <div className="section-copy">
+                <p className="eyebrow">{copy.itineraryEyebrow}</p>
+                <h2 className="section-title">{copy.itineraryTitle}</h2>
+                <p className="section-description">{copy.itineraryDescription}</p>
+              </div>
+
+              <div className="itinerary-card">
+                <div className="itinerary-list">
+                  {copy.itineraryItems.map((item, index) => (
+                    <div key={index} className="line-item itinerary-item">
+                      <span className="line-mark" />
+                      <span>{item}</span>
+                    </div>
+                  ))}
+                </div>
+                <p className="itinerary-footnote">{copy.itineraryFootnote}</p>
+                <a
+                  className="ghost-button itinerary-button"
                   href={buildWhatsAppUrl(getWhatsAppMessage(lang, "inquiry"))}
                   target="_blank"
                   rel="noreferrer"
@@ -1028,8 +1115,7 @@ export default function Page() {
                     </button>
                     <p
                       id={`faq-answer-${index}`}
-                      className="faq-answer"
-                      hidden={openFaq !== index}
+                      className={openFaq === index ? "faq-answer is-open" : "faq-answer is-hidden"}
                     >
                       {faq.answer}
                     </p>

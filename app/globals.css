@@ -263,6 +263,7 @@ select {
 .hero-grid,
 .trust-layout,
 .value-layout,
+.itinerary-layout,
 .faq-layout,
 .footer-inner {
   display: grid;
@@ -333,6 +334,14 @@ select {
   font-size: clamp(3rem, 10vw, 5rem);
   letter-spacing: -0.05em;
   color: var(--green);
+}
+
+.currency-full {
+  font-family: var(--font-display), serif;
+  font-size: clamp(2.2rem, 7vw, 3.75rem);
+  letter-spacing: -0.04em;
+  color: var(--green);
+  line-height: 1.05;
 }
 
 .currency-meta {
@@ -447,6 +456,33 @@ select {
   padding: 28px;
   border-radius: 30px;
   background: rgba(255, 255, 255, 0.05);
+}
+
+.itinerary-card {
+  padding: 28px;
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+
+.itinerary-list {
+  display: grid;
+  gap: 12px;
+}
+
+.itinerary-item {
+  color: var(--text);
+}
+
+.itinerary-footnote {
+  margin: 22px 0 0;
+  color: var(--muted);
+  line-height: 1.75;
+}
+
+.itinerary-button {
+  margin-top: 24px;
 }
 
 .journey-flow {
@@ -603,6 +639,10 @@ select {
   color: #f8f4ed;
 }
 
+.social-card-body span {
+  color: rgba(248, 244, 237, 0.72);
+}
+
 .social-card-body a {
   display: inline-flex;
   margin-top: 14px;
@@ -709,6 +749,14 @@ select {
   padding: 0 0 22px;
 }
 
+.faq-answer.is-hidden {
+  display: none;
+}
+
+.faq-answer.is-open {
+  display: block;
+}
+
 .final-section {
   text-align: center;
 }
@@ -783,6 +831,7 @@ select {
   .hero-grid,
   .trust-layout,
   .value-layout,
+  .itinerary-layout,
   .faq-layout,
   .footer-inner {
     grid-template-columns: minmax(0, 1.15fr) minmax(340px, 0.85fr);
@@ -814,9 +863,8 @@ select {
     grid-template-columns: minmax(0, 1.2fr) minmax(390px, 0.8fr);
   }
 
-  .social-grid,
-  .property-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+  .social-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .property-grid {
