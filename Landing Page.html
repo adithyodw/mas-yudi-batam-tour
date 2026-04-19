@@ -1,0 +1,1440 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Batam Day Trip dari Singapore hanya $100 SGD. Termasuk ferry, mobil pribadi, dan pemandu lokal berpengalaman. Book via WhatsApp sekarang.">
+<meta name="keywords" content="Batam day trip from Singapore, Batam tour package, cheap Batam trip, Batam travel, wisata Batam murah">
+<title>Mas Yudi Batam Tour — Batam Day Trip $100 SGD</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<style>
+  :root {
+    --cream: #FAFAF6;
+    --sand: #EDE5D8;
+    --sand-mid: #D4C9B5;
+    --green: #1C3A2A;
+    --green-light: #2C5040;
+    --taupe: #8B7355;
+    --taupe-light: #B5A08A;
+    --dark: #111410;
+    --white: #FFFFFF;
+    --font-display: 'Cormorant Garamond', serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--dark);
+    font-family: var(--font-body);
+    font-weight: 300;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* Animations */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(32px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes slideDown {
+    from { transform: translateY(-100%); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.06); }
+  }
+
+  .animate-up { animation: fadeUp 0.8s ease forwards; }
+  .animate-fade { animation: fadeIn 1s ease forwards; }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 18px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background 0.3s, box-shadow 0.3s;
+  }
+  nav.scrolled {
+    background: rgba(250,250,246,0.95);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 1px 0 rgba(0,0,0,0.08);
+  }
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--green);
+    letter-spacing: 0.02em;
+  }
+  .lang-toggle {
+    display: flex;
+    gap: 2px;
+    background: rgba(28,58,42,0.08);
+    border-radius: 100px;
+    padding: 4px;
+  }
+  .lang-btn {
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    padding: 5px 10px;
+    border: none;
+    background: transparent;
+    border-radius: 100px;
+    cursor: pointer;
+    color: var(--taupe);
+    transition: all 0.2s;
+  }
+  .lang-btn.active {
+    background: var(--green);
+    color: var(--white);
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100svh;
+    background: var(--green);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 24px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse 80% 60% at 60% 30%, rgba(44,80,64,0.5) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 80% at 20% 80%, rgba(139,115,85,0.2) 0%, transparent 60%);
+  }
+  .hero-texture {
+    position: absolute;
+    inset: 0;
+    opacity: 0.04;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero-eyebrow {
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--taupe-light);
+    margin-bottom: 16px;
+    position: relative;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(48px, 12vw, 96px);
+    font-weight: 300;
+    line-height: 1.0;
+    color: var(--cream);
+    letter-spacing: -0.01em;
+    position: relative;
+    animation: fadeUp 0.7s 0.35s ease both;
+    margin-bottom: 8px;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--taupe-light);
+  }
+  .hero-price {
+    font-family: var(--font-display);
+    font-size: clamp(28px, 7vw, 56px);
+    font-weight: 400;
+    color: var(--sand);
+    position: relative;
+    animation: fadeUp 0.7s 0.5s ease both;
+    margin-bottom: 32px;
+    letter-spacing: -0.01em;
+  }
+  .hero-price span {
+    font-size: 0.55em;
+    font-weight: 300;
+    color: var(--taupe-light);
+    vertical-align: middle;
+  }
+  .hero-includes {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 40px;
+    position: relative;
+    animation: fadeUp 0.7s 0.65s ease both;
+  }
+  .hero-include-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 300;
+    color: rgba(250,250,246,0.75);
+  }
+  .hero-include-item::before {
+    content: '';
+    width: 20px;
+    height: 1px;
+    background: var(--taupe-light);
+    flex-shrink: 0;
+  }
+  .hero-cta {
+    position: relative;
+    animation: fadeUp 0.7s 0.8s ease both;
+  }
+  .btn-wa {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--white);
+    color: var(--green);
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 16px 28px;
+    border-radius: 100px;
+    transition: all 0.25s;
+  }
+  .btn-wa:hover { background: var(--sand); transform: translateY(-1px); }
+  .btn-wa-icon {
+    width: 18px;
+    height: 18px;
+    fill: #25D366;
+  }
+
+  /* SECTION WRAPPER */
+  section { padding: 80px 24px; }
+
+  .section-eyebrow {
+    font-family: var(--font-body);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--taupe);
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(32px, 8vw, 52px);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--green);
+    letter-spacing: -0.01em;
+    margin-bottom: 24px;
+  }
+  .section-title em { font-style: italic; }
+  .section-body {
+    font-size: 15px;
+    font-weight: 300;
+    line-height: 1.75;
+    color: #4A4A40;
+    max-width: 520px;
+  }
+  .divider {
+    width: 40px;
+    height: 1px;
+    background: var(--sand-mid);
+    margin: 32px 0;
+  }
+
+  /* TRUST SECTION */
+  .trust-section {
+    background: var(--white);
+  }
+  .trust-portrait {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: var(--sand);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 24px;
+    overflow: hidden;
+  }
+  .trust-portrait svg { width: 48px; height: 48px; }
+  .trust-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .trust-stat-num {
+    font-family: var(--font-display);
+    font-size: 36px;
+    font-weight: 300;
+    color: var(--green);
+    letter-spacing: -0.02em;
+  }
+  .trust-stat-label {
+    font-size: 12px;
+    font-weight: 300;
+    color: var(--taupe);
+    letter-spacing: 0.05em;
+  }
+  .trust-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    margin-top: 40px;
+    padding-top: 40px;
+    border-top: 1px solid var(--sand);
+  }
+
+  /* OFFER / WHAT YOU GET */
+  .offer-section { background: var(--green); }
+  .offer-section .section-title { color: var(--cream); }
+  .offer-section .section-eyebrow { color: var(--taupe-light); }
+  .offer-section .section-body { color: rgba(250,250,246,0.65); }
+  .offer-price-tag {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+    margin-bottom: 32px;
+  }
+  .offer-price-big {
+    font-family: var(--font-display);
+    font-size: clamp(56px, 15vw, 100px);
+    font-weight: 300;
+    color: var(--cream);
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+  .offer-price-curr {
+    font-family: var(--font-display);
+    font-size: clamp(20px, 5vw, 32px);
+    font-weight: 300;
+    color: var(--taupe-light);
+  }
+  .offer-items {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin-top: 40px;
+  }
+  .offer-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .offer-item:first-child { border-top: 1px solid rgba(255,255,255,0.08); }
+  .offer-icon {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .offer-icon svg { width: 20px; height: 20px; stroke: var(--taupe-light); fill: none; stroke-width: 1.5; }
+  .offer-item-text {
+    font-size: 14px;
+    font-weight: 300;
+    color: rgba(250,250,246,0.85);
+    line-height: 1.4;
+  }
+  .offer-cta { margin-top: 40px; }
+  .btn-wa-inv {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: transparent;
+    color: var(--cream);
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 15px 28px;
+    border-radius: 100px;
+    border: 1px solid rgba(255,255,255,0.3);
+    transition: all 0.25s;
+  }
+  .btn-wa-inv:hover { background: rgba(255,255,255,0.1); }
+
+  /* EXPERIENCE SECTION */
+  .exp-section { background: var(--cream); }
+  .exp-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 40px;
+  }
+  .exp-card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 24px 20px;
+    border: 1px solid var(--sand);
+    transition: all 0.25s;
+  }
+  .exp-card:hover { border-color: var(--taupe-light); transform: translateY(-2px); }
+  .exp-card-icon {
+    width: 36px;
+    height: 36px;
+    margin-bottom: 14px;
+  }
+  .exp-card-icon svg { width: 36px; height: 36px; stroke: var(--taupe); fill: none; stroke-width: 1.2; }
+  .exp-card-title {
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--green);
+    margin-bottom: 6px;
+    line-height: 1.2;
+  }
+  .exp-card-desc {
+    font-size: 12px;
+    font-weight: 300;
+    color: var(--taupe);
+    line-height: 1.6;
+  }
+  .exp-card.featured {
+    grid-column: span 2;
+    background: var(--green);
+    border-color: var(--green);
+    display: flex;
+    gap: 20px;
+    align-items: center;
+  }
+  .exp-card.featured .exp-card-title { color: var(--cream); }
+  .exp-card.featured .exp-card-desc { color: rgba(250,250,246,0.6); }
+  .exp-card.featured .exp-card-icon svg { stroke: var(--taupe-light); }
+
+  /* TIKTOK SECTION */
+  .tiktok-section { background: var(--sand); padding: 80px 24px; }
+  .tiktok-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-top: 40px;
+  }
+  @media (min-width: 640px) {
+    .tiktok-grid { grid-template-columns: repeat(4, 1fr); }
+  }
+  .tiktok-card {
+    background: var(--dark);
+    border-radius: 16px;
+    overflow: hidden;
+    aspect-ratio: 9/16;
+    position: relative;
+    cursor: pointer;
+  }
+  .tiktok-card iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    pointer-events: none;
+  }
+  .tiktok-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(17,20,16,0.35);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: background 0.2s;
+  }
+  .tiktok-card:hover .tiktok-overlay { background: rgba(17,20,16,0.1); }
+  .tiktok-play {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .tiktok-play svg { width: 18px; height: 18px; fill: var(--dark); margin-left: 2px; }
+  .tiktok-label {
+    font-size: 11px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.85);
+    letter-spacing: 0.04em;
+    text-align: center;
+    padding: 0 12px;
+  }
+  .tiktok-profile-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 28px;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--green);
+    text-decoration: none;
+    border-bottom: 1px solid var(--sand-mid);
+    padding-bottom: 2px;
+    transition: border-color 0.2s;
+  }
+  .tiktok-profile-link:hover { border-color: var(--green); }
+
+  /* STAY SECTION */
+  .stay-section { background: var(--white); }
+  .stay-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-top: 40px;
+  }
+  .stay-card {
+    border: 1px solid var(--sand);
+    border-radius: 20px;
+    overflow: hidden;
+    background: var(--white);
+    transition: box-shadow 0.25s, transform 0.25s;
+  }
+  .stay-card:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.08); transform: translateY(-2px); }
+  .stay-card-img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    display: block;
+    background: var(--sand);
+  }
+  .stay-card-body { padding: 20px; }
+  .stay-card-title {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--green);
+    margin-bottom: 6px;
+  }
+  .stay-card-features {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 16px;
+  }
+  .stay-card-feature {
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--taupe);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .stay-card-feature::before {
+    content: '';
+    width: 16px;
+    height: 1px;
+    background: var(--sand-mid);
+    flex-shrink: 0;
+  }
+  .stay-card-btns {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .btn-airbnb {
+    flex: 1;
+    min-width: 130px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    background: var(--green);
+    color: var(--white);
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-decoration: none;
+    padding: 12px 16px;
+    border-radius: 100px;
+    transition: background 0.2s;
+  }
+  .btn-airbnb:hover { background: var(--green-light); }
+  .btn-stay-wa {
+    flex: 1;
+    min-width: 130px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    background: transparent;
+    color: var(--green);
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-decoration: none;
+    padding: 11px 16px;
+    border-radius: 100px;
+    border: 1px solid var(--sand-mid);
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .btn-stay-wa:hover { border-color: var(--taupe-light); background: var(--cream); }
+
+  /* FAQ */
+  .faq-section { background: var(--cream); }
+  .faq-list { margin-top: 40px; }
+  .faq-item {
+    border-bottom: 1px solid var(--sand);
+  }
+  .faq-q {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 0;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--green);
+    line-height: 1.4;
+    gap: 16px;
+  }
+  .faq-q-icon {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--sand-mid);
+    border-radius: 50%;
+    font-size: 16px;
+    color: var(--taupe);
+    transition: transform 0.3s;
+  }
+  .faq-q-icon.open { transform: rotate(45deg); }
+  .faq-a {
+    font-size: 14px;
+    font-weight: 300;
+    color: #4A4A40;
+    line-height: 1.75;
+    padding-bottom: 20px;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, padding-bottom 0.4s;
+  }
+  .faq-a.open { max-height: 200px; }
+
+  /* FINAL CTA */
+  .final-cta-section {
+    background: var(--green);
+    text-align: center;
+    padding: 80px 24px;
+  }
+  .final-cta-section .section-eyebrow { color: var(--taupe-light); text-align: center; margin-bottom: 16px; }
+  .final-cta-title {
+    font-family: var(--font-display);
+    font-size: clamp(36px, 10vw, 72px);
+    font-weight: 300;
+    color: var(--cream);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    margin-bottom: 12px;
+  }
+  .final-cta-title em { font-style: italic; color: var(--taupe-light); }
+  .final-cta-sub {
+    font-size: 14px;
+    font-weight: 300;
+    color: rgba(250,250,246,0.55);
+    margin-bottom: 40px;
+  }
+  .final-cta-btns {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: center;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark);
+    padding: 40px 24px;
+    text-align: center;
+  }
+  .footer-logo {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--cream);
+    margin-bottom: 8px;
+  }
+  .footer-sub {
+    font-size: 12px;
+    font-weight: 300;
+    color: rgba(250,250,246,0.3);
+    letter-spacing: 0.05em;
+  }
+
+  /* FLOATING WA */
+  .wa-float {
+    position: fixed;
+    bottom: 24px;
+    right: 20px;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #25D366;
+    color: white;
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    padding: 13px 20px 13px 16px;
+    border-radius: 100px;
+    box-shadow: 0 4px 24px rgba(37,211,102,0.4);
+    animation: pulse 2.5s ease-in-out infinite;
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+  .wa-float:hover {
+    animation: none;
+    transform: scale(1.04);
+    box-shadow: 0 6px 32px rgba(37,211,102,0.55);
+  }
+  .wa-float svg { width: 20px; height: 20px; fill: white; flex-shrink: 0; }
+  .wa-float-label { white-space: nowrap; }
+
+  /* TWEAKS */
+  .tweaks-panel {
+    position: fixed;
+    bottom: 80px;
+    left: 16px;
+    z-index: 300;
+    background: var(--white);
+    border: 1px solid var(--sand);
+    border-radius: 16px;
+    padding: 20px;
+    width: 220px;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.12);
+    display: none;
+  }
+  .tweaks-panel.visible { display: block; animation: fadeUp 0.3s ease; }
+  .tweaks-title {
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--green);
+    margin-bottom: 16px;
+  }
+  .tweak-row {
+    margin-bottom: 14px;
+  }
+  .tweak-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--taupe);
+    margin-bottom: 6px;
+  }
+  .tweak-options {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .tweak-option {
+    font-size: 11px;
+    padding: 5px 10px;
+    border-radius: 100px;
+    border: 1px solid var(--sand);
+    background: transparent;
+    cursor: pointer;
+    color: var(--dark);
+    transition: all 0.15s;
+  }
+  .tweak-option.active {
+    background: var(--green);
+    color: var(--white);
+    border-color: var(--green);
+  }
+  .tweak-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--dark);
+    cursor: pointer;
+    user-select: none;
+  }
+  .toggle-track {
+    width: 36px;
+    height: 20px;
+    border-radius: 100px;
+    background: var(--sand-mid);
+    position: relative;
+    transition: background 0.2s;
+  }
+  .toggle-track.on { background: var(--green); }
+  .toggle-thumb {
+    position: absolute;
+    top: 3px; left: 3px;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: white;
+    transition: transform 0.2s;
+  }
+  .toggle-track.on .toggle-thumb { transform: translateX(16px); }
+
+  @media (min-width: 640px) {
+    section { padding: 100px 40px; }
+    .hero { padding: 0 40px 80px; }
+    .tiktok-section { padding: 100px 40px; }
+    .final-cta-section { padding: 100px 40px; }
+    footer { padding: 60px 40px; }
+    .exp-grid { grid-template-columns: repeat(3, 1fr); }
+    .exp-card.featured { grid-column: span 1; flex-direction: column; align-items: flex-start; }
+    .stay-cards { flex-direction: row; }
+    .stay-card { flex: 1; }
+    .final-cta-btns { flex-direction: row; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<script type="text/babel">
+const { useState, useEffect, useRef } = React;
+
+const WA_NUM = "6281230301089";
+const WA_MSG = encodeURIComponent("Halo Mas Yudi, saya ingin booking Batam Day Trip 😊");
+const WA_URL = `https://wa.me/${WA_NUM}?text=${WA_MSG}`;
+
+const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+  "lang": "jv",
+  "darkHero": true,
+  "showPriceHero": true
+}/*EDITMODE-END*/;
+
+// ── COPY ─────────────────────────────────────────────────────────────────────
+const copy = {
+  id: {
+    tagline: "Batam Day Trip",
+    heroSub: "Nikmati Batam seharian dari Singapore",
+    heroIncludes: ["Tiket Ferry PP (Singapore ↔ Batam)", "Mobil + Sopir Pribadi", "Itinerary Fleksibel", "Panduan Lokal Berpengalaman"],
+    ctaHero: "Chat Sekarang",
+    ctaNote: "Respons cepat",
+    trustEyebrow: "Pemandu Anda",
+    trustTitle: "Mas Yudi",
+    trustBody: "Lebih dari 20 tahun mengantarkan tamu dari Singapore ke Batam. Mas Yudi mengurus semua kebutuhan perjalanan Anda — dari ferry, transportasi, hingga rekomendasi makan terbaik.",
+    trustStats: [["20+", "Tahun Pengalaman"], ["100%", "All-In Harga"], ["Ribuan", "Tamu Puas"], ["24/7", "Siap Dihubungi"]],
+    offerEyebrow: "Harga Transparan",
+    offerTitle: "Semua sudah\ntermasuk.",
+    offerItems: [
+      ["Ferry", "Tiket Ferry PP Singapore ↔ Batam"],
+      ["Car", "Mobil Pribadi + Sopir seharian"],
+      ["Map", "Itinerary sesuai keinginan Anda"],
+      ["Guide", "Panduan lokal terpercaya"],
+      ["Chat", "Koordinasi WhatsApp mudah"],
+    ],
+    expEyebrow: "Yang Bisa Anda Lakukan",
+    expTitle: "Pengalaman\ndi Batam",
+    experiences: [
+      ["Spa", "Spa & Pijat", "Relaksasi di spa premium dengan harga terjangkau"],
+      ["Nails", "Manicure & Pedicure", "Salon kuku terbaik, harga sangat bersahabat"],
+      ["Food", "Seafood & Kuliner", "Makan malam seafood segar langsung di pinggir laut"],
+      ["Beach", "Pantai & Relaksasi", "Nikmati pantai tropis yang tenang dan indah"],
+      ["Shop", "Belanja Murah", "Grocery & oleh-oleh dengan harga jauh lebih murah"],
+      ["Cafe", "Kafe & Santai", "Kafe estetik dengan view terbaik di Batam"],
+    ],
+    tikEyebrow: "Bukti Nyata",
+    tikTitle: "Pengalaman\nTamu Kami",
+    tikSub: "Lihat langsung perjalanan nyata di TikTok kami",
+    tikVideos: ["Seafood malam hari di Batam", "Trip spa & pantai seharian", "Belanja murah di Batam", "Ferry trip dari Singapore", "Kuliner terbaik Batam", "Sunset di pantai Batam"],
+    stayEyebrow: "Ingin Menginap?",
+    stayTitle: "Pilihan Akomodasi",
+    stays: [["Apartemen", "Day Stay, cocok untuk relaksasi siang"], ["Villa 2 Kamar", "Ideal untuk pasangan atau keluarga kecil"], ["Villa 3 Kamar", "Sempurna untuk grup besar"]],
+    faqEyebrow: "Pertanyaan Umum",
+    faqTitle: "FAQ",
+    faqs: [
+      ["Apakah harga $100 SGD benar-benar all-in?", "Ya, $100 SGD sudah mencakup tiket ferry PP, mobil pribadi + sopir seharian, dan panduan lokal. Anda hanya perlu membawa uang untuk makan dan belanja pribadi."],
+      ["Berapa lama perjalanan ferry dari Singapore ke Batam?", "Sekitar 45–60 menit dari Harbour Front atau Tanah Merah Ferry Terminal ke Batam Centre atau Sekupang."],
+      ["Apakah itinerary bisa disesuaikan?", "Tentu! Itinerary sepenuhnya fleksibel sesuai keinginan Anda. Mas Yudi akan menyesuaikan rencana perjalanan dengan preferensi Anda."],
+      ["Bagaimana cara booking?", "Cukup hubungi Mas Yudi via WhatsApp. Respons biasanya dalam hitungan menit."],
+      ["Apakah tersedia untuk grup atau keluarga?", "Ya, tersedia untuk perjalanan solo, pasangan, keluarga, maupun grup besar. Hubungi untuk harga grup."],
+    ],
+    finalEyebrow: "Siap Berangkat?",
+    finalTitle: "Batam menanti\nAnda hari ini.",
+    finalSub: "Chat Mas Yudi sekarang — respons cepat, booking mudah.",
+  },
+  en: {
+    tagline: "Batam Day Trip",
+    heroSub: "Explore Batam from Singapore in a day",
+    heroIncludes: ["Return Ferry (Singapore ↔ Batam)", "Private Car + Driver", "Flexible Itinerary", "Experienced Local Guide"],
+    ctaHero: "Chat Now",
+    ctaNote: "Fast response",
+    trustEyebrow: "Your Guide",
+    trustTitle: "Mas Yudi",
+    trustBody: "Over 20 years bringing guests from Singapore to Batam. Mas Yudi handles everything — ferry, transport, the best local food spots, and more.",
+    trustStats: [["20+", "Years Experience"], ["100%", "All-Inclusive Price"], ["Thousands", "Happy Guests"], ["24/7", "Available"]],
+    offerEyebrow: "Transparent Pricing",
+    offerTitle: "Everything\nincluded.",
+    offerItems: [
+      ["Ferry", "Return Ferry Ticket Singapore ↔ Batam"],
+      ["Car", "Private Car + Driver all day"],
+      ["Map", "Custom itinerary your way"],
+      ["Guide", "Trusted local guidance"],
+      ["Chat", "Easy WhatsApp coordination"],
+    ],
+    expEyebrow: "What You Can Do",
+    expTitle: "Experiences\nin Batam",
+    experiences: [
+      ["Spa", "Spa & Massage", "Premium spa at incredibly affordable prices"],
+      ["Nails", "Manicure & Pedicure", "Top nail salons, very wallet-friendly"],
+      ["Food", "Seafood & Local Food", "Fresh seafood dinners right by the sea"],
+      ["Beach", "Beach & Relaxation", "Enjoy calm, beautiful tropical beaches"],
+      ["Shop", "Budget Shopping", "Groceries & souvenirs at much lower prices"],
+      ["Cafe", "Cafés & Chill Spots", "Aesthetic cafés with the best views in Batam"],
+    ],
+    tikEyebrow: "Real Proof",
+    tikTitle: "Customer\nExperiences",
+    tikSub: "Watch real trips on our TikTok",
+    tikVideos: ["Seafood night in Batam", "Full day spa & beach trip", "Budget shopping in Batam", "Ferry trip from Singapore", "Best food in Batam", "Sunset at Batam beach"],
+    stayEyebrow: "Want to Stay?",
+    stayTitle: "Accommodation Options",
+    stays: [["Apartment", "Day stay, perfect for midday relaxation"], ["2-Bedroom Villa", "Ideal for couples or small families"], ["3-Bedroom Villa", "Perfect for large groups"]],
+    faqEyebrow: "Common Questions",
+    faqTitle: "FAQ",
+    faqs: [
+      ["Is the $100 SGD price truly all-in?", "Yes, $100 SGD includes the return ferry ticket, private car + driver for the day, and local guide. You only need spending money for meals and personal shopping."],
+      ["How long is the ferry from Singapore to Batam?", "About 45–60 minutes from Harbour Front or Tanah Merah Ferry Terminal to Batam Centre or Sekupang."],
+      ["Can the itinerary be customized?", "Absolutely! The itinerary is fully flexible based on your preferences. Mas Yudi will tailor the trip to what you want."],
+      ["How do I book?", "Simply message Mas Yudi on WhatsApp. Response is usually within minutes."],
+      ["Available for groups or families?", "Yes, available for solo travelers, couples, families, and large groups. Contact for group pricing."],
+    ],
+    finalEyebrow: "Ready to Go?",
+    finalTitle: "Batam is waiting\nfor you today.",
+    finalSub: "Chat Mas Yudi now — fast response, effortless booking.",
+  },
+  jv: {
+    tagline: "Batam Day Trip",
+    heroSub: "Dolan Batam seharian saka Singapore",
+    heroIncludes: ["Tiket Ferry PP (Singapore ↔ Batam)", "Mobil + Sopir Pribadi", "Jadwal Sak Senengmu", "Panduan Lokal Sing Dipercaya"],
+    ctaHero: "Chat Saiki",
+    ctaNote: "Wangsulan cepet",
+    trustEyebrow: "Pandumu",
+    trustTitle: "Mas Yudi",
+    trustBody: "Wis luwih saka 20 taun ngancani tamu saka Singapore menyang Batam. Mas Yudi sing ngurus kabeh — ferry, transportasi, panganan enak, lan liya-liyane.",
+    trustStats: [["20+", "Taun Pengalaman"], ["100%", "Rega Komplit"], ["Ewon", "Tamu Seneng"], ["24/7", "Siyap Ditakoni"]],
+    offerEyebrow: "Rega Cetha",
+    offerTitle: "Kabeh wis\nkepetung.",
+    offerItems: [
+      ["Ferry", "Tiket Ferry PP Singapore ↔ Batam"],
+      ["Car", "Mobil Pribadi + Sopir sedina"],
+      ["Map", "Jadwal sak karepmu"],
+      ["Guide", "Panduan lokal sing bisa dipercaya"],
+      ["Chat", "Koordinasi WhatsApp gampang"],
+    ],
+    expEyebrow: "Seng Bisa Dilakoni",
+    expTitle: "Pengalaman\ning Batam",
+    experiences: [
+      ["Spa", "Spa & Pijat", "Spa premium, regane murah banget"],
+      ["Nails", "Manicure & Pedicure", "Salon kuku apik, regane ramah sak tenane"],
+      ["Food", "Seafood & Kuliner", "Seafood seger langsung ning pinggir segoro"],
+      ["Beach", "Pantai & Santai", "Pantai tropis sing adem ayem lan endah"],
+      ["Shop", "Belanja Murah", "Grocery & oleh-oleh regane murah tenan"],
+      ["Cafe", "Kafe & Sante", "Kafe estetik karo view paling apik ing Batam"],
+    ],
+    tikEyebrow: "Bukti Nyata",
+    tikTitle: "Pengalaman\nTamu Kita",
+    tikSub: "Delok langsung perjalanan nyata ning TikTok kita",
+    tikVideos: ["Seafood bengi ning Batam", "Trip spa & pantai sedina", "Belanja murah ning Batam", "Ferry trip saka Singapore", "Kuliner paling enak ning Batam", "Sunset ning pantai Batam"],
+    stayEyebrow: "Arep Nginep?",
+    stayTitle: "Pilihan Nginep",
+    stays: [["Apartemen", "Day stay, cocok kanggo istirahat awan"], ["Villa 2 Kamar", "Ideal kanggo pasangan utawa keluarga cilik"], ["Villa 3 Kamar", "Cocok kanggo rombongan gedhe"]],
+    faqEyebrow: "Pitakonan Umum",
+    faqTitle: "FAQ",
+    faqs: [
+      ["Apa $100 SGD pancen all-in kabeh?", "Iyo, $100 SGD wis kalebu tiket ferry PP, mobil pribadi + sopir sedina, lan panduan lokal. Sampeyan cukup nggawa dhuwit kanggo mangan lan belanja dhewe."],
+      ["Suwene ferry saka Singapore menyang Batam pira?", "Kira-kira 45–60 menit saka Harbour Front utawa Tanah Merah Ferry Terminal menyang Batam Centre utawa Sekupang."],
+      ["Apa jadwale bisa disesuaike?", "Tentu! Jadwal fleksibel banget sesuai keinginanmu. Mas Yudi bakal nyesuaike trip karo preferensimu."],
+      ["Kepiye carane booking?", "Cukup chat Mas Yudi lewat WhatsApp. Biasane wangsulan cepet banget."],
+      ["Apa bisa kanggo rombongan utawa keluarga?", "Iyo, bisa kanggo solo, pasangan, keluarga, utawa rombongan gedhe. Hubungi kanggo rega grup."],
+    ],
+    finalEyebrow: "Wis Siap Mangkat?",
+    finalTitle: "Batam ngenteni\nsampeyan saiki.",
+    finalSub: "Chat Mas Yudi saiki — wangsulan cepet, booking gampang.",
+  }
+};
+
+// ── ICONS ────────────────────────────────────────────────────────────────────
+const icons = {
+  Ferry: () => <svg viewBox="0 0 24 24"><path d="M2 20h20M5 20l1-7h12l1 7M8 13V9a4 4 0 018 0v4M12 6V3"/></svg>,
+  Car: () => <svg viewBox="0 0 24 24"><path d="M5 17H3a2 2 0 01-2-2v-3l2-4h14l2 4v3a2 2 0 01-2 2h-2M9 17a2 2 0 104 0 2 2 0 00-4 0"/></svg>,
+  Map: () => <svg viewBox="0 0 24 24"><path d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6-10l6 3m0 7l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-1.447-.894L15 10m0 7V10"/></svg>,
+  Guide: () => <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zM23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>,
+  Chat: () => <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>,
+  Spa: () => <svg viewBox="0 0 24 24"><path d="M12 22c-4.418 0-8-3.134-8-7 0-2 1-4 3-5.5 0 0-1 4 5 4s5-4 5-4c2 1.5 3 3.5 3 5.5 0 3.866-3.582 7-8 7z"/></svg>,
+  Nails: () => <svg viewBox="0 0 24 24"><path d="M12 3c-1.2 5.4-6 7-6 12a6 6 0 0012 0c0-5-4.8-6.6-6-12z"/></svg>,
+  Food: () => <svg viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 010 8h-1M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8zM6 1v3M10 1v3M14 1v3"/></svg>,
+  Beach: () => <svg viewBox="0 0 24 24"><path d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.5 7 17 10c1.5-1 2-3 2-3a8 8 0 01-1.343 11.657zM9.5 21a3.5 3.5 0 007 0"/></svg>,
+  Shop: () => <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0"/></svg>,
+  Cafe: () => <svg viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 010 8h-1M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/></svg>,
+  Home: () => <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>,
+  WA: () => <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>,
+};
+
+const expIconMap = { Spa: "Spa", Nails: "Nails", Food: "Food", Beach: "Beach", Shop: "Shop", Cafe: "Cafe" };
+
+// ── COMPONENTS ───────────────────────────────────────────────────────────────
+
+function Nav({ lang, setLang }) {
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const h = () => setScrolled(window.scrollY > 40);
+    window.addEventListener('scroll', h);
+    return () => window.removeEventListener('scroll', h);
+  }, []);
+  return (
+    <nav className={scrolled ? 'scrolled' : ''}>
+      <div className="nav-logo">Mas Yudi</div>
+      <div className="lang-toggle">
+        {['id','en','jv'].map(l => (
+          <button key={l} className={`lang-btn ${lang === l ? 'active' : ''}`} onClick={() => setLang(l)}>
+            {l === 'id' ? 'ID' : l === 'en' ? 'EN' : 'JV'}
+          </button>
+        ))}
+      </div>
+    </nav>
+  );
+}
+
+function Hero({ c }) {
+  return (
+    <section className="hero" id="hero">
+      <div className="hero-bg" />
+      <div className="hero-texture" />
+      <div className="hero-eyebrow">{c.tagline} — From Singapore</div>
+      <h1 className="hero-title">
+        Batam<br/><em>Seharian</em>
+      </h1>
+      {c.showPriceHero !== false && (
+        <div className="hero-price">
+          $100 <span>SGD / all-in</span>
+        </div>
+      )}
+      <div className="hero-includes">
+        {c.heroIncludes.map((item, i) => (
+          <div key={i} className="hero-include-item">{item}</div>
+        ))}
+      </div>
+      <div className="hero-cta">
+        <a href={WA_URL} target="_blank" rel="noopener" className="btn-wa">
+          <svg className="btn-wa-icon" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+          {c.ctaHero} — {c.ctaNote}
+        </a>
+      </div>
+    </section>
+  );
+}
+
+function Trust({ c }) {
+  return (
+    <section className="trust-section" id="trust">
+      <div className="section-eyebrow">{c.trustEyebrow}</div>
+      <div className="trust-portrait">
+        <svg viewBox="0 0 48 48" fill="none" stroke="var(--taupe)" strokeWidth="1.5">
+          <circle cx="24" cy="18" r="8"/>
+          <path d="M8 40a16 16 0 0132 0"/>
+        </svg>
+      </div>
+      <h2 className="section-title">{c.trustTitle}</h2>
+      <p className="section-body">{c.trustBody}</p>
+      <div className="trust-stats">
+        {c.trustStats.map(([num, label], i) => (
+          <div key={i} className="trust-stat">
+            <div className="trust-stat-num">{num}</div>
+            <div className="trust-stat-label">{label}</div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function Offer({ c }) {
+  const iconMap = { Ferry: icons.Ferry, Car: icons.Car, Map: icons.Map, Guide: icons.Guide, Chat: icons.Chat };
+  return (
+    <section className="offer-section" id="offer">
+      <div className="section-eyebrow">{c.offerEyebrow}</div>
+      <div className="offer-price-tag">
+        <div className="offer-price-curr">$</div>
+        <div className="offer-price-big">100</div>
+        <div className="offer-price-curr">SGD</div>
+      </div>
+      <h2 className="section-title" style={{whiteSpace:'pre-line'}}>{c.offerTitle}</h2>
+      <div className="offer-items">
+        {c.offerItems.map(([key, desc], i) => {
+          const Icon = iconMap[key] || icons.Chat;
+          return (
+            <div key={i} className="offer-item">
+              <div className="offer-icon"><Icon /></div>
+              <div className="offer-item-text">{desc}</div>
+            </div>
+          );
+        })}
+      </div>
+      <div className="offer-cta">
+        <a href={WA_URL} target="_blank" rel="noopener" className="btn-wa-inv">
+          <svg style={{width:18,height:18,fill:'rgba(250,250,246,0.8)'}} viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+          {c.ctaHero}
+        </a>
+      </div>
+    </section>
+  );
+}
+
+function Experiences({ c }) {
+  return (
+    <section className="exp-section" id="experiences">
+      <div className="section-eyebrow">{c.expEyebrow}</div>
+      <h2 className="section-title" style={{whiteSpace:'pre-line'}}>{c.expTitle}</h2>
+      <div className="exp-grid">
+        {c.experiences.map(([key, title, desc], i) => {
+          const Icon = icons[expIconMap[key]] || icons.Spa;
+          const featured = i === 0;
+          return (
+            <div key={i} className={`exp-card${featured ? ' featured' : ''}`}>
+              <div className="exp-card-icon"><Icon /></div>
+              <div>
+                <div className="exp-card-title">{title}</div>
+                <div className="exp-card-desc">{desc}</div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
+function TikTok({ c }) {
+  const profileUrl = "https://www.tiktok.com/@tonykukoc98";
+  const videoIds = [
+    "7629972912337964309",
+    "7628056023663774996",
+    "7625875189586218260",
+    "7571663598263553287",
+  ];
+
+  return (
+    <section className="tiktok-section" id="social">
+      <div className="section-eyebrow">{c.tikEyebrow}</div>
+      <h2 className="section-title" style={{whiteSpace:'pre-line'}}>{c.tikTitle}</h2>
+      <p className="section-body">{c.tikSub}</p>
+      <div className="tiktok-grid">
+        {videoIds.map((vid, i) => (
+          <div key={i} className="tiktok-card">
+            <iframe
+              src={`https://www.tiktok.com/embed/v2/${vid}`}
+              allow="encrypted-media"
+              allowFullScreen
+              scrolling="no"
+              style={{
+                position:'absolute', inset:0,
+                width:'100%', height:'100%',
+                border:'none',
+                borderRadius:16,
+              }}
+            />
+          </div>
+        ))}
+      </div>
+      <a href={profileUrl} target="_blank" rel="noopener" className="tiktok-profile-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+          <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/>
+        </svg>
+        Lihat semua di @tonykukoc98
+      </a>
+    </section>
+  );
+}
+
+const PROPERTIES = [
+  {
+    name: "Villa Orchard Park",
+    features: ["Modern private villa", "Smart home features", "Ideal for small groups"],
+    airbnbUrl: "https://airbnb.com/h/batamsmarthome",
+    agodaUrl: null,
+    imgs: [
+      "https://a0.muscache.com/im/pictures/hosting/Hosting-707902787117438266/original/4c840c85-b084-4905-b3b1-0740533d0b9d.jpeg?im_w=1920",
+      "https://a0.muscache.com/im/pictures/695f43bc-f6c5-4373-872f-de9110579d1e.jpg?im_w=1920",
+    ],
+    waMsg: "Halo Mas Yudi, saya tertarik dengan Villa Orchard Park. Bisa info harga terbaik? 🙏",
+  },
+  {
+    name: "Villa Panbil",
+    features: ["Spacious & comfortable", "Quiet environment", "Perfect for relaxing stay"],
+    airbnbUrl: "https://airbnb.com/h/villapanbil",
+    agodaUrl: null,
+    imgs: [
+      "https://a0.muscache.com/im/pictures/hosting/Hosting-1279764168921557707/original/f743b329-2506-404c-9598-d715bda03665.jpeg?im_w=1920",
+      "https://a0.muscache.com/im/pictures/hosting/Hosting-1279764168921557707/original/12be504a-a2a6-42d2-a70e-99f0df0e62a3.jpeg?im_w=1920",
+    ],
+    waMsg: "Halo Mas Yudi, saya tertarik dengan Villa Panbil. Bisa info harga terbaik? 🙏",
+  },
+  {
+    name: "CitraPlaza Condominium",
+    features: ["Central location (Nagoya)", "Easy access to shopping & food", "Affordable stay"],
+    airbnbUrl: "https://airbnb.com/h/citraplazanagoya",
+    agodaUrl: "https://www.agoda.com/premium-japanese-1br-apartment/hotel/batam-island-id.html?hotel_id=39907120",
+    imgs: [
+      "https://a0.muscache.com/im/pictures/718d8324-0920-49c6-92fb-f6946ed3a7a2.jpg?im_w=1920",
+      "https://a0.muscache.com/im/pictures/hosting/Hosting-838352634510521705/original/62b1bd2a-80d4-49a7-92f0-cf7cb91430ef.jpeg?im_w=1920",
+    ],
+    waMsg: "Halo Mas Yudi, saya tertarik dengan CitraPlaza Condominium. Bisa info harga terbaik? 🙏",
+  },
+];
+
+function Stay({ c }) {
+  const [activeImg, setActiveImg] = useState({});
+  return (
+    <section className="stay-section" id="stay">
+      <div className="section-eyebrow">{c.stayEyebrow}</div>
+      <h2 className="section-title">{c.stayTitle}</h2>
+      <div className="stay-cards">
+        {PROPERTIES.map((prop, i) => {
+          const waLink = `https://wa.me/${WA_NUM}?text=${encodeURIComponent(prop.waMsg)}`;
+          const cur = activeImg[i] || 0;
+          return (
+            <div key={i} className="stay-card">
+              {/* Image carousel */}
+              <div style={{position:'relative', overflow:'hidden', borderRadius:'20px 20px 0 0'}}>
+                <img
+                  className="stay-card-img"
+                  src={prop.imgs[cur]}
+                  alt={prop.name}
+                  loading="lazy"
+                  style={{transition:'opacity 0.3s'}}
+                />
+                {prop.imgs.length > 1 && (
+                  <>
+                    <button
+                      onClick={() => setActiveImg(a => ({...a, [i]: cur === 0 ? prop.imgs.length-1 : cur-1}))}
+                      style={{
+                        position:'absolute',top:'50%',left:10,transform:'translateY(-50%)',
+                        background:'rgba(255,255,255,0.85)',border:'none',borderRadius:'50%',
+                        width:32,height:32,cursor:'pointer',fontSize:16,
+                        display:'flex',alignItems:'center',justifyContent:'center',
+                        boxShadow:'0 2px 8px rgba(0,0,0,0.15)'
+                      }}
+                    >‹</button>
+                    <button
+                      onClick={() => setActiveImg(a => ({...a, [i]: (cur+1) % prop.imgs.length}))}
+                      style={{
+                        position:'absolute',top:'50%',right:10,transform:'translateY(-50%)',
+                        background:'rgba(255,255,255,0.85)',border:'none',borderRadius:'50%',
+                        width:32,height:32,cursor:'pointer',fontSize:16,
+                        display:'flex',alignItems:'center',justifyContent:'center',
+                        boxShadow:'0 2px 8px rgba(0,0,0,0.15)'
+                      }}
+                    >›</button>
+                    {/* Dots */}
+                    <div style={{
+                      position:'absolute',bottom:10,left:'50%',transform:'translateX(-50%)',
+                      display:'flex',gap:5
+                    }}>
+                      {prop.imgs.map((_, d) => (
+                        <div key={d} onClick={() => setActiveImg(a=>({...a,[i]:d}))} style={{
+                          width: d===cur ? 18 : 6, height:6,
+                          borderRadius:100,
+                          background: d===cur ? 'white' : 'rgba(255,255,255,0.5)',
+                          cursor:'pointer', transition:'all 0.2s'
+                        }}/>
+                      ))}
+                    </div>
+                  </>
+                )}
+              </div>
+              <div className="stay-card-body">
+                <div className="stay-card-title">{prop.name}</div>
+                <div className="stay-card-features">
+                  {prop.features.map((f, j) => (
+                    <div key={j} className="stay-card-feature">{f}</div>
+                  ))}
+                </div>
+                <div className="stay-card-btns">
+                  <a href={prop.airbnbUrl} target="_blank" rel="noopener" className="btn-airbnb">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                      <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/>
+                    </svg>
+                    View on Airbnb
+                  </a>
+                  <a href={waLink} target="_blank" rel="noopener" className="btn-stay-wa">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="#25D366">
+                      <path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/>
+                    </svg>
+                    Harga Lebih Murah
+                  </a>
+                </div>
+                {prop.agodaUrl && (
+                  <div style={{marginTop:10}}>
+                    <a href={prop.agodaUrl} target="_blank" rel="noopener" className="btn-airbnb" style={{background:'var(--taupe)',fontSize:11}}>
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                        <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/>
+                      </svg>
+                      View on Agoda
+                    </a>
+                  </div>
+                )}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
+function FAQ({ c }) {
+  const [open, setOpen] = useState(null);
+  return (
+    <section className="faq-section" id="faq">
+      <div className="section-eyebrow">{c.faqEyebrow}</div>
+      <h2 className="section-title">{c.faqTitle}</h2>
+      <div className="faq-list">
+        {c.faqs.map(([q, a], i) => (
+          <div key={i} className="faq-item">
+            <div className="faq-q" onClick={() => setOpen(open === i ? null : i)}>
+              <span>{q}</span>
+              <span className={`faq-q-icon${open === i ? ' open' : ''}`}>+</span>
+            </div>
+            <div className={`faq-a${open === i ? ' open' : ''}`}>{a}</div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function FinalCTA({ c }) {
+  return (
+    <section className="final-cta-section" id="book">
+      <div className="section-eyebrow">{c.finalEyebrow}</div>
+      <h2 className="final-cta-title" style={{whiteSpace:'pre-line'}}>{c.finalTitle}</h2>
+      <p className="final-cta-sub">{c.finalSub}</p>
+      <div className="final-cta-btns">
+        <a href={WA_URL} target="_blank" rel="noopener" className="btn-wa" style={{fontSize:14, padding:'16px 32px'}}>
+          <svg className="btn-wa-icon" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+          {c.ctaHero} — WhatsApp
+        </a>
+      </div>
+    </section>
+  );
+}
+
+function TweaksPanel({ visible, tweaks, setTweaks }) {
+  if (!visible) return null;
+  const handleLang = (l) => {
+    const n = { ...tweaks, lang: l };
+    setTweaks(n);
+    window.parent.postMessage({ type: '__edit_mode_set_keys', edits: n }, '*');
+  };
+  const handleToggle = (key) => {
+    const n = { ...tweaks, [key]: !tweaks[key] };
+    setTweaks(n);
+    window.parent.postMessage({ type: '__edit_mode_set_keys', edits: n }, '*');
+  };
+  return (
+    <div className="tweaks-panel visible">
+      <div className="tweaks-title">Tweaks</div>
+      <div className="tweak-row">
+        <div className="tweak-label">Language</div>
+        <div className="tweak-options">
+          {['id','en','jv'].map(l => (
+            <button key={l} className={`tweak-option${tweaks.lang === l ? ' active' : ''}`} onClick={() => handleLang(l)}>
+              {l === 'id' ? 'Bahasa' : l === 'en' ? 'English' : 'Javanese'}
+            </button>
+          ))}
+        </div>
+      </div>
+      <div className="tweak-row">
+        <div className="tweak-label">Hero Price</div>
+        <label className="tweak-toggle" onClick={() => handleToggle('showPriceHero')}>
+          <div className={`toggle-track${tweaks.showPriceHero ? ' on' : ''}`}>
+            <div className="toggle-thumb" />
+          </div>
+          Show price in hero
+        </label>
+      </div>
+    </div>
+  );
+}
+
+function App() {
+  const [tweaks, setTweaks] = useState(() => {
+    try {
+      const saved = localStorage.getItem('mybt_tweaks');
+      return saved ? { ...TWEAK_DEFAULTS, ...JSON.parse(saved) } : TWEAK_DEFAULTS;
+    } catch { return TWEAK_DEFAULTS; }
+  });
+  const [tweaksVisible, setTweaksVisible] = useState(false);
+  const lang = tweaks.lang || 'id';
+  const c = { ...copy[lang], showPriceHero: tweaks.showPriceHero !== false };
+
+  useEffect(() => {
+    localStorage.setItem('mybt_tweaks', JSON.stringify(tweaks));
+  }, [tweaks]);
+
+  useEffect(() => {
+    window.addEventListener('message', (e) => {
+      if (e.data?.type === '__activate_edit_mode') setTweaksVisible(true);
+      if (e.data?.type === '__deactivate_edit_mode') setTweaksVisible(false);
+    });
+    window.parent.postMessage({ type: '__edit_mode_available' }, '*');
+  }, []);
+
+  return (
+    <>
+      <Nav lang={lang} setLang={(l) => setTweaks(t => ({ ...t, lang: l }))} />
+      <Hero c={c} />
+      <Trust c={c} />
+      <Offer c={c} />
+      <Experiences c={c} />
+      <TikTok c={c} />
+      <Stay c={c} />
+      <FAQ c={c} />
+      <FinalCTA c={c} />
+      <footer>
+        <div className="footer-logo">Mas Yudi Batam Tour</div>
+        <div className="footer-sub">+62 812-3030-1089 · Batam, Indonesia</div>
+      </footer>
+
+      {/* Floating WhatsApp */}
+      <a href={WA_URL} target="_blank" rel="noopener" className="wa-float">
+        <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+        <span className="wa-float-label">Chat Mas Yudi</span>
+      </a>
+
+      <TweaksPanel visible={tweaksVisible} tweaks={tweaks} setTweaks={setTweaks} />
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+
+<div id="root"></div>
+</body>
+</html>
