@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 
-const WHATSAPP_NUMBER = "6281230301089";
+const WHATSAPP_NUMBER = "628117090566";
 
 type Lang = "id" | "en" | "jv";
 
@@ -671,7 +671,7 @@ function Icon({ name }: { name: string }) {
 }
 
 export default function Page() {
-  const [lang, setLang] = useState<Lang>("id");
+  const [lang, setLang] = useState<Lang>("jv");
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [activeImages, setActiveImages] = useState<Record<number, number>>({});
 
@@ -803,8 +803,8 @@ export default function Page() {
               </div>
 
               <div className="stats-panel">
-                {copy.trustStats.map((stat) => (
-                  <div key={stat.label} className="stat-card">
+                {copy.trustStats.map((stat, index) => (
+                  <div key={index} className="stat-card">
                     <div className="stat-value">{stat.value}</div>
                     <div className="stat-label">{stat.label}</div>
                   </div>
@@ -863,6 +863,7 @@ export default function Page() {
                       href={buildWhatsAppUrl(getExperienceMessage(lang, item.title[lang]))}
                       target="_blank"
                       rel="noreferrer"
+                      aria-label={`${copy.ctaSecondary} - ${item.title[lang]}`}
                     >
                       {copy.ctaSecondary}
                     </a>
@@ -882,24 +883,27 @@ export default function Page() {
 
               <div className="social-grid">
                 {tiktokVideos.map((video, index) => (
-                  <a
-                    key={video.id}
-                    className="social-card"
-                    href={video.url}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    <div className="social-card-media">
+                  <article key={video.id} className="social-card social-card-embed">
+                    <div className="social-card-media social-iframe-wrap">
                       <span className="social-index">0{index + 1}</span>
-                      <div className="play-badge">
-                        <Icon name="play" />
-                      </div>
+                      <iframe
+                        src={`https://www.tiktok.com/embed/v2/${video.id}`}
+                        title={`TikTok video ${index + 1}`}
+                        loading="lazy"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowFullScreen
+                        sandbox="allow-scripts allow-same-origin allow-popups allow-presentation"
+                        referrerPolicy="strict-origin-when-cross-origin"
+                      />
                     </div>
                     <div className="social-card-body">
                       <p>{video.label[lang]}</p>
                       <span>@tonykukoc98</span>
+                      <a href={video.url} target="_blank" rel="noreferrer">
+                        Watch on TikTok
+                      </a>
                     </div>
-                  </a>
+                  </article>
                 ))}
               </div>
 
@@ -1022,11 +1026,13 @@ export default function Page() {
                         +
                       </span>
                     </button>
-                    {openFaq === index ? (
-                      <p id={`faq-answer-${index}`} className="faq-answer">
-                        {faq.answer}
-                      </p>
-                    ) : null}
+                    <p
+                      id={`faq-answer-${index}`}
+                      className="faq-answer"
+                      hidden={openFaq !== index}
+                    >
+                      {faq.answer}
+                    </p>
                   </article>
                 ))}
               </div>
@@ -1063,7 +1069,7 @@ export default function Page() {
               target="_blank"
               rel="noreferrer"
             >
-              +62 812-3030-1089
+              +62 811-7090-566
             </a>
           </div>
         </footer>

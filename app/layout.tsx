@@ -19,7 +19,7 @@ const structuredData = {
   provider: {
     "@type": "LocalBusiness",
     name: "Mas Yudi Batam Tour",
-    telephone: "+6281230301089",
+    telephone: "+628117090566",
   },
 };
 
@@ -59,7 +59,7 @@ export default function RootLayout({
   children: ReactNode;
 }>) {
   return (
-    <html lang="id">
+    <html lang="jv">
       <body className={`${displayFont.variable} ${bodyFont.variable}`}>
         <script
           type="application/ld+json"
